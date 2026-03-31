@@ -1,57 +1,25 @@
 # Stack Blitz - Asset Manifest
 
 ## MinIO Location
-```
-s3://assets3d/games/stack-blitz/
-```
+` s3://assets3d/games/stack-blitz/ `
+
+## Durum Özeti — 2026-03-31
+- Manifestteki **6/6 GLB path** MinIO üzerinde doğrulandı.
+- Bu sprintte yeni dış indirme yapılmadı; mevcut internal asset-library / stack-tower kaynakları placeholder olarak yeniden kullanıldı.
+- Ball mesh'leri şimdilik blok tabanlı placeholder'dır. Final art pass'te küre geometri ile değiştirilmesi önerilir.
 
 ## 3D Assets (GLB Format)
 
-| # | Filename | Type | Animated | MinIO Path |
-|---|----------|------|----------|------------|
-| 1 | ball_red.glb | Sphere | No | s3://assets3d/games/stack-blitz/ball_red.glb |
-| 2 | ball_blue.glb | Sphere | No | s3://assets3d/games/stack-blitz/ball_blue.glb |
-| 3 | ball_yellow.glb | Sphere | No | s3://assets3d/games/stack-blitz/ball_yellow.glb |
-| 4 | ball_purple.glb | Sphere | No | s3://assets3d/games/stack-blitz/ball_purple.glb |
-| 5 | platform.glb | Box | Yes | s3://assets3d/games/stack-blitz/platform.glb |
-| 6 | background_cube.glb | Cube | No | s3://assets3d/games/stack-blitz/background_cube.glb |
+| Filename | Intended Role | MinIO Path | Status | Reused Source |
+|---|---|---|---|---|
+| ball_red.glb | Red ball placeholder | `s3://assets3d/games/stack-blitz/ball_red.glb` | uploaded | `/data/workspace/asset-library/new/stack-tower/stack_block_red_01.glb` |
+| ball_blue.glb | Blue ball placeholder | `s3://assets3d/games/stack-blitz/ball_blue.glb` | uploaded | `/data/workspace/asset-library/new/stack-tower/stack_block_blue_02.glb` |
+| ball_yellow.glb | Yellow ball placeholder | `s3://assets3d/games/stack-blitz/ball_yellow.glb` | uploaded | `/data/workspace/asset-library/new/stack-tower/stack_block_yellow_04.glb` |
+| ball_purple.glb | Purple ball placeholder | `s3://assets3d/games/stack-blitz/ball_purple.glb` | uploaded | `/data/workspace/asset-library/new/stack-tower/stack_block_purple_05.glb` |
+| platform.glb | Main moving platform | `s3://assets3d/games/stack-blitz/platform.glb` | uploaded | `/data/workspace/asset-library/new/stack-tower/stack_platform_base.glb` |
+| background_cube.glb | Background volume placeholder | `s3://assets3d/games/stack-blitz/background_cube.glb` | uploaded | `/data/workspace/asset-library/new/stack-tower/stack_platform_base.glb` |
 
-**Total GLB Assets: 6**
-
-## Asset Details
-
-### Balls (4x)
-- Geometry: Sphere (radius: 0.5, segments: 32)
-- Material: Glossy PBR with color tint
-- Colors: Red (#FF6B6B), Blue (#4ECDC4), Yellow (#FFE66D), Purple (#A855F7)
-- Size: ~50KB each
-
-### Platform (1x)
-- Geometry: Rounded Box (width: 3, height: 0.3, depth: 1)
-- Animation: Horizontal oscillation (left-right movement)
-- Material: Matte with subtle shadow
-- Size: ~80KB
-
-### Background Cube (1x)
-- Geometry: Large cube for depth perception
-- Material: Semi-transparent wireframe
-- Purpose: 3D environment decoration
-- Size: ~30KB
-
----
-
-## Asset Library (Reference Only)
-
-These assets should be downloaded from:
-- **Primary Source:** Asset Factory (Meshy/synthesized)
-- **Alternative:** Free GLB from Sketchfab/Poly Pizza
-
-## Post-Download Checklist
-- [ ] All 6 GLB files downloaded
-- [ ] Files validated (openable in Three.js)
-- [ ] Uploaded to MinIO s3://assets3d/games/stack-blitz/
-- [ ] URLs verified accessible
-
----
-
-*Last Updated: 2026-03-30*
+## Follow-up
+- Runtime collision / scale check yapılmalı.
+- `background_cube.glb` için sonraki pass'te gerçek wireframe/cage mesh üretilmeli.
+- İstenirse bir sonraki sprintte Meshy ile gerçek sphere + oscillating platform varyantı üretilebilir.
